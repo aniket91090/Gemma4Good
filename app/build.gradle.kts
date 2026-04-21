@@ -6,9 +6,8 @@ plugins {
 
 android {
     namespace = "com.example.gemma4good"
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk = 36 // Use the standard integer assignment
+
 
     defaultConfig {
         applicationId = "com.example.gemma4good"
@@ -33,11 +32,18 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlinOptions {
-        jvmTarget = "11"
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+        }
     }
     buildFeatures {
         compose = true
+    }
+
+    @Suppress("UnstableApiUsage")
+    androidResources {
+        noCompress("task", "tflite", "bin", "litertlm")
     }
 }
 
@@ -50,6 +56,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+    implementation("com.google.ai.client.generativeai:generativeai:0.9.0")
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -57,4 +64,16 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+    // This provides the 'viewModel()' function for Compose
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
+
+    // This provides 'lifecycleScope' for your Activity
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+
+    // Standard Compose and AI dependencies
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.material3:material3")
+    implementation("com.google.ai.client.generativeai:generativeai:0.9.0")
+    implementation("com.google.ai.edge.litertlm:litertlm-android:latest.release")
+    implementation("androidx.graphics:graphics-path:1.0.1")
 }
